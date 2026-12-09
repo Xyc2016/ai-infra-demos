@@ -7,6 +7,7 @@
 | 编号 | 主题 | 核心问题 | 目录 |
 |---|---|---|---|
 | 01 | K8s 推理服务：加这一个环境变量，CPU 立降 | PyTorch / OpenMP 线程忙等引发的高 CPU 占用与 K8s CFS 限流 | [`01-omp-wait-policy-passive/`](./01-omp-wait-policy-passive/) |
+| 02 | OpenCV 线程优化：默认并行度合适吗？ | 应用已有请求并发，OpenCV 内部线程过多增加每请求 CPU 开销 | [`02-opencv-threads/`](./02-opencv-threads/) |
 
 ## 设计原则
 
