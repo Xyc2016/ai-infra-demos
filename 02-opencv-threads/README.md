@@ -54,6 +54,15 @@ REQUESTS=1024 ./run.sh --json > results.json
 因此 `cv2.getNumberOfCPUs()` 可能大于配额，但不同版本/后端的探测结果不同，脚本会打印实际值。
 基线不强行设成 64；如果默认线程数已经 ≤ 2，会明确提示当前机器可能复现不了原问题。
 
+### 为什么本 Demo 限制 4 核，默认仍是 40 线程？
+
+本例固定原生产使用的 OpenCV 4.8.1。该版的 cgroup CPU 配额探测读取 v1 文件，未覆盖
+cgroups v2 的 `cpu.max`。本次 v2 环境实测 4 核配额、40 默认线程，与
+[上游 issue #25284](https://github.com/opencv/opencv/issues/25284)报告的现象一致。
+[4.10.0 源码](https://github.com/opencv/opencv/blob/4.10.0/modules/core/src/parallel.cpp#L871)
+已增加 v2 读取，因此不同版本和环境的默认线程数及收益可能不同。
+这项缺口解释有配额的 Demo；原生产没有 CPU limit，其每请求 CPU 收益还受任务粒度、请求并发和协调成本影响。
+
 ## 脚本在比较什么
 
 固定 Python 3.12、`opencv-python-headless==4.8.1.78`、`numpy==1.26.4`。
